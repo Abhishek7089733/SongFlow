@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SongFlow Design System - Modern Music Streaming Theme */
+
+@layer base {
+  :root {
+    /* Core colors - Deep dark theme with vibrant accents */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Vibrant purple primary */
+    --primary: 280 72% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 280 72% 65%;
+
+    /* Dark surface colors */
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 10% 16%;
+    --muted-foreground: 240 5% 64.9%;
+
+    /* Neon pink accent */
+    --accent: 330 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 16%;
+    --input: 240 10% 16%;
+    --ring: 280 72% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom music player colors */
+    --player-background: 240 10% 6%;
+    --player-progress: 280 72% 55%;
+    --player-track: 240 10% 20%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(280 72% 55%), hsl(330 85% 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(220 70% 50%), hsl(280 72% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(330 85% 60%), hsl(20 90% 60%));
+    --gradient-subtle: linear-gradient(180deg, hsl(240 10% 8%), hsl(240 10% 3.9%));
+    --gradient-glass: linear-gradient(135deg, hsl(240 10% 8% / 0.8), hsl(240 10% 12% / 0.4));
+
+    /* Shadows and effects */
+    --shadow-glow: 0 0 40px hsl(280 72% 55% / 0.3);
+    --shadow-card: 0 10px 40px hsl(240 10% 3.9% / 0.8);
+    --shadow-elevated: 0 20px 60px hsl(240 10% 3.9% / 0.9);
+    /* Transitions */
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass effect for cards */
+  .glass-card {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+
+  /* Gradient text effect */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Glow effect */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Music player specific styles */
+  .player-gradient {
+    background: var(--gradient-subtle);
+  }
+
+  /* Smooth animations */
+  .animate-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hover scale effect */
+  .hover-scale {
+    transition: var(--transition-base);
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+}
